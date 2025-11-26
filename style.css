@@ -1,0 +1,362 @@
+/* 기본 설정 */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1366px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "controls sidebar"
+        "calendar sidebar";
+    gap: 20px;
+    padding: 20px;
+}
+
+/* 상단 컨트롤 */
+.controls {
+    grid-area: controls;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.controls input[type="number"] {
+    width: 100px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.controls button, .search-area button {
+    padding: 8px 15px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.controls button:hover, .search-area button:hover {
+    background-color: #0056b3;
+}
+
+/* 로그인 사용자 표시 영역 */
+.user-info {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9em;
+}
+
+#logout-btn {
+    background-color: #6c757d;
+}
+
+#logout-btn:hover {
+    background-color: #495057;
+}
+
+/* 달력 영역 */
+#calendar-container {
+    grid-area: calendar;
+}
+
+#calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.day-header, .day-cell {
+    background-color: #e9ecef;
+    text-align: center;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.day-cell {
+    background-color: #fff;
+    border: 1px solid #eee;
+    min-height: 100px;
+    padding: 5px;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.day-cell:hover {
+    background-color: #f0f8ff;
+}
+
+.day-cell.other-month {
+    color: #ccc;
+    background-color: #f9f9f9;
+}
+
+/* 날짜 숫자 강조 */
+.day-cell span {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+/* 일정 아이템 색상 중요도별 시각화 */
+.day-cell .schedule-item {
+    font-size: 0.8em;
+    padding: 2px 5px;
+    border-radius: 3px;
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+.schedule-item[data-priority="high"] {
+    background-color: #dc3545;
+    color: #fff;
+}
+.schedule-item[data-priority="medium"] {
+    background-color: #007bff;
+    color: #fff;
+}
+.schedule-item[data-priority="low"] {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+/* 검색 결과 하이라이트 */
+.day-cell.highlight {
+    background-color: #ffc107 !important;
+    border: 2px solid #e0a800;
+}
+
+/* 사이드바 */
+.sidebar {
+    grid-area: sidebar;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.search-area, .schedule-area {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.search-area input[type="text"],
+.search-area select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 8px;
+}
+
+#schedule-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+#schedule-list li {
+    background: #fff;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#schedule-list li:hover {
+    background-color: #f8f9fa;
+}
+
+#schedule-list li .info {
+    flex: 1;
+    margin-right: 8px;
+}
+
+#schedule-list li .list-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+#schedule-list li .edit-btn,
+#schedule-list li .delete-btn {
+    padding: 3px 8px;
+    font-size: 0.8em;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#schedule-list li .edit-btn {
+    background-color: #28a745;
+}
+
+#schedule-list li .edit-btn:hover {
+    background-color: #218838;
+}
+
+#schedule-list li .delete-btn {
+    background-color: #dc3545;
+}
+
+#schedule-list li .delete-btn:hover {
+    background-color: #c82333;
+}
+
+/* 검색 결과 하이라이트 (목록) */
+#schedule-list li.highlight {
+    background-color: #ffc107;
+}
+
+/* 모달 공통 */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#login-modal {
+    z-index: 2000; /* 로그인 모달이 항상 가장 위 */
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-content .close-btn {
+    align-self: flex-end;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #555;
+}
+
+.modal-content input[type="text"],
+.modal-content input[type="password"],
+.modal-content textarea,
+.modal-content select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.modal-content textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* 저장 버튼 색상 */
+.modal-content button {
+    padding: 10px;
+    border: none;
+    background-color: #28a745;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.modal-content button:hover {
+    background-color: #218838;
+}
+
+/* 일정 상세 정보 모달 스타일 */
+#schedule-detail-content {
+    margin: 15px 0;
+}
+
+#schedule-detail-content p {
+    margin: 10px 0;
+    padding: 8px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+}
+
+#schedule-detail-content strong {
+    display: inline-block;
+    min-width: 60px;
+    color: #495057;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.modal-buttons button {
+    flex: 1;
+}
+
+.modal-buttons .delete-btn {
+    background-color: #dc3545;
+}
+
+.modal-buttons .delete-btn:hover {
+    background-color: #c82333;
+}
+
+/* 로그인 에러 메시지 */
+.error-message {
+    color: #dc3545;
+    font-size: 0.85em;
+}
+
+/* 스크롤 디자인 */
+#schedule-list::-webkit-scrollbar {
+    width: 6px;
+}
+#schedule-list::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+}
+#schedule-list::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}

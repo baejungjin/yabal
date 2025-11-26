@@ -1,0 +1,142 @@
+[
+    {
+        "userId": "test",
+        "date": "2025-11-07",
+        "title": "sdaf",
+        "content": "asdf",
+        "category": "업무",
+        "priority": "medium",
+        "id": "schedule_6733303d542338.83956521"
+    },
+    {
+        "userId": "test",
+        "date": "2029-01-10",
+        "title": "ttttt",
+        "content": "ttttt",
+        "category": "업무",
+        "priority": "medium",
+        "id": "schedule_6733303d5423e9.80899104"
+    },
+    {
+        "userId": "test",
+        "date": "2025-11-06",
+        "title": "ㅁㄴㅇㄹ",
+        "content": "ㅁㄴㅇㄹ",
+        "category": "업무",
+        "priority": "medium",
+        "id": "schedule_6914385c9a629"
+    },
+    {
+        "id": null,
+        "date": "2025-11-05",
+        "title": "아 k-13해커톤 1일전 두근두근쓰",
+        "content": "k-13해커톤 1일 전",
+        "category": "업무",
+        "priority": "medium"
+    },
+    {
+        "id": null,
+        "date": "2025-11-06",
+        "title": "아 k-13해커톤 1일전 두근두근쓰",
+        "content": "111",
+        "category": "업무",
+        "priority": "medium"
+    },
+    {
+        "id": null,
+        "date": "2025-11-07",
+        "title": "asdf",
+        "content": "asdf",
+        "category": "가정",
+        "priority": "medium"
+    },
+    {
+        "id": null,
+        "date": "2025-11-08",
+        "title": "asdf",
+        "content": "asdf",
+        "category": "업무",
+        "priority": "medium"
+    },
+    {
+        "id": "schedule_691d74658c22b",
+        "date": "2025-11-06",
+        "title": "1111",
+        "content": "1111",
+        "category": "업무",
+        "priority": "high",
+        "userId": "qqqq"
+    },
+    {
+        "id": "schedule_691d74a7a055a",
+        "date": "2025-11-06",
+        "title": "1",
+        "content": "2233",
+        "category": "업무",
+        "priority": "medium",
+        "userId": "1231"
+    },
+    {
+        "date": "2025-01-20",
+        "title": "가족 저녁식사",
+        "content": "부모님과 함께 저녁 식사",
+        "category": "가정",
+        "priority": "medium",
+        "userId": "1111",
+        "id": "schedule_6926ac812076f"
+    },
+    {
+        "date": "2025-01-25",
+        "title": "과제 제출",
+        "content": "웹 프로그래밍 과제 마감일",
+        "category": "학업",
+        "priority": "high",
+        "userId": "1111",
+        "id": "schedule_6926ac826ebf8"
+    },
+    {
+        "date": "2025-02-01",
+        "title": "친구 생일파티",
+        "content": "친구 생일 축하 파티 참석",
+        "category": "가정",
+        "priority": "low",
+        "userId": "1111",
+        "id": "schedule_6926ac83b1fdb"
+    },
+    {
+        "date": "2025-11-28",
+        "title": "주말 계획",
+        "content": "가족과 시간 보내기",
+        "category": "가정",
+        "priority": "medium",
+        "userId": "1111",
+        "id": "schedule_6926acb1a282f"
+    },
+    {
+        "date": "2025-11-29",
+        "title": "과제 마감",
+        "content": "프로젝트 제출 마감일",
+        "category": "학업",
+        "priority": "high",
+        "userId": "1111",
+        "id": "schedule_6926acb30b4bb"
+    },
+    {
+        "date": "2025-11-30",
+        "title": "월말 정리",
+        "content": "이번 달 일정 정리 및 다음 달 계획",
+        "category": "업무",
+        "priority": "medium",
+        "userId": "1111",
+        "id": "schedule_6926acb436bda"
+    },
+    {
+        "date": "2025-11-26",
+        "title": "오늘 할 일",
+        "content": "일정 관리 시스템 테스트",
+        "category": "업무",
+        "priority": "high",
+        "userId": "1111",
+        "id": "schedule_6926acb564ab0"
+    }
+]
